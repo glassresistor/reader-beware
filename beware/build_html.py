@@ -7,7 +7,7 @@ import urllib.parse
 import yaml
 
 from markdown2 import Markdown
-from jutsu import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader
 
 #: language stamped onto every rendered page, so assistive tech voices the
 #: prose correctly instead of falling back to whatever the reader's system

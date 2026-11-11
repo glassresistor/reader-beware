@@ -23,8 +23,8 @@ import tempfile
 import markdown2
 import yaml
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
-from jutsu import ChainableUndefined, TemplateError
-from jutsu.sandbox import SandboxedEnvironment
+from jinja2 import ChainableUndefined, TemplateError
+from jinja2.sandbox import SandboxedEnvironment
 
 from beware.sections import parse_links, parse_sections, serialize_sections
 
@@ -73,7 +73,7 @@ def narrative_problems(text):
         return [problem(None, "narrative must be a mapping of section names")]
     if "entrypoint" not in data:
         problems.append(problem(None, "missing entrypoint section"))
-    from jutsu import Environment
+    from jinja2 import Environment
 
     env = Environment()
     for name, section in sorted(data.items()):
