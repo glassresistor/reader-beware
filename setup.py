@@ -16,7 +16,7 @@ setup(
     python_requires=">=3.8",
     install_requires=[
         "click",
-        "jinja2>=3.0",
+        "jutsu>=0.1.dev0",
         "pyyaml",
         "markdown2",
         "lxml",
