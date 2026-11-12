@@ -52,8 +52,36 @@ body.story-page {
 }
 .story a:hover { color: var(--pink); background: rgba(255, 110, 199, .08); }
 
-/* choice links read like buttons */
-.story p a:not([href^="#"]) { }
+/* Standalone choice links -- a <p> whose only child is an <a> -- are the
+   "pick one of these" options usually stacked at the end of a chapter.  They
+   read as full-width buttons: slightly larger, padded into a big tap target,
+   and spaced apart so a reader can't hit the wrong one.  Links that sit in the
+   middle of a paragraph have other text as siblings, so they do NOT match
+   :only-child and keep their normal inline look above. */
+.story p > a:only-child {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .75rem 1rem;
+  font-size: 1.12em;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+  background: var(--grey);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-decoration: none;
+}
+.story p > a:only-child:hover,
+.story p > a:only-child:focus {
+  color: var(--pink);
+  background: #221d2e;
+  border-color: var(--pink);
+}
+/* Extra breathing room between stacked options (progressive enhancement:
+   readers without :has() still get the default paragraph gap). */
+.story p:has(> a:only-child) { margin-bottom: .9rem; }
+.story p:has(> a:only-child):last-of-type { margin-bottom: 0; }
 
 .story code, .story pre {
   font-family: "IBM Plex Mono", Menlo, monospace;
