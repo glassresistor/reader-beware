@@ -31,7 +31,7 @@ class NarrativeWorldBuilder(object):
     folder_mode_filename_as_section = True
 
     def __init__(self, narrative_path, output_path, meta=None):
-        self.narrative_path = os.path.realpath(narrative_path)
+        self._narrative_path = os.path.realpath(narrative_path)
         self.output_path = output_path
         self.meta = meta
         self.base_dir = os.path.dirname(os.path.realpath(__file__))
@@ -48,29 +48,29 @@ class NarrativeWorldBuilder(object):
         # add or replace a filter before building.
         self.register_default_filters()
 
-        if os.path.isfile(self.narrative_path):
+        if os.path.isfile(self._narrative_path):
             self._load_single_file()
-        elif os.path.isdir(self.narrative_path):
+        elif os.path.isdir(self._narrative_path):
             self._load_folder()
         else:
-            raise FileNotFoundError("Narrative path %r is not a file or directory" % self.narrative_path)
+            raise FileNotFoundError("Narrative path %r is not a file or directory" % self._narrative_path)
 
     def _load_single_file(self):
-        with open(self.narrative_path, "r") as f:
+        with open(self._narrative_path, "r") as f:
             self.narratives = yaml.safe_load(f)
         if not isinstance(self.narratives, dict):
-            raise ValueError("%s does not contain a narrative mapping" % self.narrative_path)
+            raise ValueError("%s does not contain a narrative mapping" % self._narrative_path)
 
     def _load_folder(self):
         """Loads narratives from a folder of either bare markdown/jinja or YAML sections."""
         self.narratives = {}
-        files = sorted([f for f in os.listdir(self.narrative_path) if os.path.isfile(os.path.join(self.narrative_path, f))])
+        files = sorted([f for f in os.listdir(self._narrative_path) if os.path.isfile(os.path.join(self._narrative_path, f))])
         
         if not files:
-            raise ValueError("Narrative folder %r is empty" % self.narrative_path)
+            raise ValueError("Narrative folder %r is empty" % self._narrative_path)
 
         # Detect mode based on first file
-        first_file = os.path.join(self.narrative_path, files[0])
+        first_file = os.path.join(self._narrative_path, files[0])
         is_yaml_mode = False
         try:
             with open(first_file, "r") as f:
@@ -82,7 +82,7 @@ class NarrativeWorldBuilder(object):
             is_yaml_mode = False
 
         for filename in files:
-            file_path = os.path.join(self.narrative_path, filename)
+            file_path = os.path.join(self._narrative_path, filename)
             stem = os.path.splitext(filename)[0]
             
             if is_yaml_mode:
@@ -162,7 +162,7 @@ class NarrativeWorldBuilder(object):
         os.makedirs(self.output_path, exist_ok=True)
         if "entrypoint" not in self.narratives:
             raise ValueError(
-                "narrative %r is missing an entrypoint section" % self.narrative_path
+                "narrative %r is missing an entrypoint section" % self._narrative_path
             )
         self.render_body("entrypoint", {})
         
