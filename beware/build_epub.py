@@ -130,7 +130,7 @@ class EPubWorldBuilder(NarrativeWorldBuilder):
         os.makedirs(self.output_path, exist_ok=True)
         if "entrypoint" not in self.narratives:
             raise ValueError(
-                "narrative %r is missing an entrypoint section" % self.yaml_path
+                "narrative %r is missing an entrypoint section" % self._narrative_path
             )
         self.render_body("entrypoint", {})
         while self.render_next:
@@ -276,7 +276,7 @@ class EPubWorldBuilder(NarrativeWorldBuilder):
     def _cover_bytes_and_mime(self):
         cover = str(self.meta.cover)
         candidates = [
-            os.path.join(os.path.dirname(self.yaml_path), cover),
+            os.path.join(os.path.dirname(self._narrative_path), cover),
             os.path.join(os.getcwd(), cover),
             cover,
         ]

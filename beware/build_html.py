@@ -69,17 +69,22 @@ class NarrativeWorldBuilder(object):
         if not files:
             raise ValueError("Narrative folder %r is empty" % self._narrative_path)
 
-        # Detect mode based on first file
+        # Detect mode based on the first file.  A .yaml/.yml extension is the
+        # strongest signal (a plain mapping like ``entrypoint:`` has no document
+        # marker, so content sniffing alone would miss it); otherwise fall back
+        # to sniffing for a YAML document marker or flow mapping/sequence opener.
         first_file = os.path.join(self._narrative_path, files[0])
-        is_yaml_mode = False
-        try:
-            with open(first_file, "r") as f:
-                # Try to see if it starts with something that looks like YAML
-                content = f.read(512)
+        if os.path.splitext(first_file)[1].lower() in (".yaml", ".yml"):
+            is_yaml_mode = True
+        else:
+            is_yaml_mode = False
+            try:
+                with open(first_file, "r") as f:
+                    content = f.read(512)
                 if content.strip().startswith(("---", "{", "[")):
                     is_yaml_mode = True
-        except Exception:
-            is_yaml_mode = False
+            except Exception:
+                is_yaml_mode = False
 
         for filename in files:
             file_path = os.path.join(self._narrative_path, filename)
@@ -111,9 +116,6 @@ class NarrativeWorldBuilder(object):
                 
                 # In bare mode, we need to wrap it in the expected structure
                 self.narratives[section_name] = {"body": body}
-
-        if "entrypoint" not in self.narratives:
-            raise ValueError("Narrative is missing an entrypoint section")
 
     def register_default_filters(self):
         """Register the built-in jinja2 filters used by narrative bodies."""

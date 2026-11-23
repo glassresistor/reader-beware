@@ -17,10 +17,25 @@ import subprocess
 
 
 def calibre_available():
-    """True if the Calibre ``ebook-convert`` executable is on the PATH."""
-    return (
-        shutil.which("ebook-convert") is not None or shutil.which("calibre") is not None
-    )
+    """True if a *working* Calibre ``ebook-convert`` is available.
+
+    Presence on the PATH is not enough: a broken or partial install (for
+    example one whose own code no longer parses under the active Python)
+    would report as available and then crash mid-conversion, so we probe it
+    with a lightweight ``--version`` call and require a clean exit.  The probe
+    degrades gracefully -- any error means "not usable", which routes the build
+    to the EPUB fallback instead of failing.
+    """
+    exe = shutil.which("ebook-convert")
+    if exe is None:
+        return False
+    try:
+        result = subprocess.run(
+            [exe, "--version"], capture_output=True, text=True, timeout=30
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.returncode == 0
 
 
 def _conversion_command(src, dst):
