@@ -89,6 +89,32 @@ This has been tested in linux and works fine. Maybe it works in Windows but if y
 pip install -e git+https://github.com/glassresistor/reader-beware.git
 ```
 
+### Keeping installs portable (editable vs. regular)
+
+The `beware` entry point always runs *whatever copy of the package Python
+imports* — so how you installed it decides which code runs, from any
+directory:
+
+- **Editable install** (`pip install -e .`) records an absolute path to your
+  checkout at install time. The CLI then runs the live repo code — but if you
+  move or delete the checkout, the pointer dangles. After moving a repo,
+  re-run `pip install -e .` from the new location.
+- **Regular install** (`pip install .`) copies the code into site-packages;
+  the CLI works anywhere and keeps working after the repo is gone, but it
+  will *not* pick up edits you make in the repo until you reinstall.
+
+One rule prevents the classic "CLI runs stale code" bug: **never mix both**
+in one environment. A leftover physical `beware/` copy in site-packages
+shadows an editable install (site-packages wins over the editable finder), so
+when switching modes always uninstall first:
+
+```bash
+pip uninstall reader-beware   # removes all of the previous mode's files
+pip install -e .              # or: pip install .
+```
+
+To check which copy is actually active: `python -c "import beware; print(beware.__file__, beware.version)"`.
+
 ## Running commands
 
 The `beware` command is a click CLI with five subcommands.  Run `beware --help`

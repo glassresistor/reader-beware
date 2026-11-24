@@ -1,0 +1,7 @@
+[build-system]
+# PEP 517 build backend.  With this present, `pip install .` and
+# `pip install -e .` always go through the modern wheel/PEP 660 paths
+# instead of legacy `setup.py develop`, which is what keeps editable
+# installs clean (no leftover physical copies in site-packages).
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"

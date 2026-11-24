@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="reader-beware",
-    version="0.3.0",
+    version="0.4.0",
     description=(
         "Command line tools for creating branching gamebooks "
         "(choose-your-own-adventure style ebooks)."
