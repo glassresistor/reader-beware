@@ -48,7 +48,7 @@ sys.path.insert(0, REPO_ROOT)
 
 import yaml  # noqa: E402  (demo bodies; beware depends on it anyway)
 
-from beware.build_html import NarativeWorldBuilder  # noqa: E402
+from beware.build_html import NarrativeWorldBuilder  # noqa: E402
 from beware.web import create_app  # noqa: E402
 
 EMBEDS = os.path.join(SITE_DIR, "embeds")
@@ -105,7 +105,7 @@ def build_story(name):
     """Build one example narrative into BUILD_ROOT/<name>, return its folder."""
     src = os.path.join(EXAMPLE_SRC, name + ".yaml")
     out = os.path.join(BUILD_ROOT, name)
-    builder = NarativeWorldBuilder(src, out)
+    builder = NarrativeWorldBuilder(src, out)
     builder.build()
     return out
 
